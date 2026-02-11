@@ -5,15 +5,15 @@ interface BadgeProps {
 
 export default function Badge({ children, variant = 'neutral' }: BadgeProps) {
   const variants = {
-    neutral: 'text-neutral-600',
-    success: 'text-green-700',
-    warning: 'text-yellow-700',
-    error: 'text-red-700',
-    info: 'text-blue-700',
+    neutral: 'bg-neutral-200 text-neutral-800',
+    success: 'bg-status-success/15 text-status-success',
+    warning: 'bg-status-warning/15 text-status-warning',
+    error: 'bg-error/15 text-error',
+    info: 'bg-status-info/15 text-status-info',
   };
 
   return (
-    <span className={`inline-flex items-center text-xs font-medium ${variants[variant]}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-md-full ${variants[variant]}`}>
       {children}
     </span>
   );

@@ -12,17 +12,17 @@ export default function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md-sm transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]';
   
   const variants = {
-    primary: 'bg-neutral-900 text-white hover:bg-neutral-700',
-    secondary: 'bg-white text-neutral-900 hover:bg-neutral-50 border border-neutral-200',
-    ghost: 'text-neutral-600 hover:text-neutral-900',
+    primary: 'bg-primary text-primary-on shadow-md-1 hover:bg-primary/90 hover:shadow-md-2',
+    secondary: 'bg-secondary-container text-secondary-onContainer border border-outline-variant hover:bg-secondary-container/80',
+    ghost: 'text-primary hover:bg-primary-container/50',
   };
   
   const sizes = {
-    sm: 'px-4 py-2 text-xs',
-    md: 'px-5 py-2.5 text-sm',
+    sm: 'px-3 py-1.5 text-xs rounded-md-sm',
+    md: 'px-4 py-2 text-sm',
     lg: 'px-6 py-3 text-base',
   };
 

@@ -4,26 +4,35 @@
 
 @layer base {
   * {
-    @apply border-neutral-200;
+    @apply border-outline-variant;
   }
-  
+
   body {
-    @apply bg-white text-neutral-900 antialiased;
-    font-feature-settings: 'kern' 1, 'liga' 1;
+    @apply text-neutral-800 antialiased;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1 {
-    @apply font-semibold tracking-tight;
+    @apply font-medium tracking-tight text-neutral-900;
   }
 
   h2, h3 {
-    @apply font-medium tracking-tight;
+    @apply font-medium tracking-tight text-neutral-900;
   }
 
   h4, h5, h6 {
-    @apply font-medium;
+    @apply font-medium text-neutral-800;
+  }
+}
+
+/* Material-style card */
+@layer components {
+  .md-card {
+    @apply bg-white rounded-md shadow-md-1 border border-outline-variant/50;
+  }
+  .md-card-elevated {
+    @apply bg-white rounded-md shadow-md-2 border border-outline-variant/30;
   }
 }
 

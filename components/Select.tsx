@@ -14,12 +14,12 @@ export default function Select({
   return (
     <div className="w-full">
       {label && (
-        <label className="block text-sm font-medium text-neutral-600 mb-2">
+        <label className="block text-sm font-medium text-neutral-700 mb-1.5">
           {label}
         </label>
       )}
       <select
-        className={`w-full px-3 py-2 text-sm border-b border-neutral-200 bg-transparent focus:outline-none focus:border-neutral-900 transition-colors ${className}`}
+        className={`w-full px-3 py-2.5 text-sm rounded-md-sm border border-outline-variant bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all ${className}`}
         {...props}
       >
         {options.map((option) => (

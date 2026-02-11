@@ -21,10 +21,10 @@ export default function AttendancePage() {
   }
 
   return (
-    <div className="p-12 max-w-[1400px] mx-auto">
-      <div className="mb-12">
+    <div className="p-8 max-w-[1400px] mx-auto">
+      <div className="mb-8">
         <h1 className="text-2xl font-medium text-neutral-900">Attendance</h1>
-        <p className="text-sm text-neutral-500 mt-2">
+        <p className="text-sm text-outline mt-1">
           {currentRole === 'employee' 
             ? 'Your attendance records' 
             : currentRole === 'manager'
@@ -33,6 +33,7 @@ export default function AttendancePage() {
         </p>
       </div>
 
+      <div className="md-card-elevated rounded-md-lg p-6">
       <Table
         columns={[
           ...(currentRole !== 'employee' ? [{ key: 'employeeName', header: 'Employee' }] : []),
@@ -52,6 +53,7 @@ export default function AttendancePage() {
         ]}
         data={attendanceData}
       />
+      </div>
     </div>
   );
 }

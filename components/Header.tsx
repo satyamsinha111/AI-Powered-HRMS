@@ -13,11 +13,11 @@ export default function Header() {
   ];
 
   return (
-    <header className="border-b border-neutral-100 px-8 py-6">
+    <header className="bg-white border-b border-outline-variant shadow-md-1 px-6 py-4">
       <div className="flex items-center justify-between max-w-[1400px] mx-auto">
-        <h1 className="text-base font-medium text-neutral-900">HRMS</h1>
+        <h1 className="text-xl font-medium text-primary">HRMS</h1>
         
-        <div className="flex items-center gap-10">
+        <div className="flex items-center gap-6">
           <div className="w-36">
             <Select
               value={currentRole}
@@ -25,7 +25,7 @@ export default function Header() {
               options={roleOptions}
             />
           </div>
-          <div className="text-sm text-neutral-500">
+          <div className="text-sm text-outline font-medium">
             {currentUserName}
           </div>
         </div>
