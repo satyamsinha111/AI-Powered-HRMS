@@ -21,14 +21,14 @@ export default function Table<T extends Record<string, any>>({
   emptyMessage = 'No data available',
 }: TableProps<T>) {
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full overflow-x-auto rounded-md overflow-hidden border border-outline-variant bg-white">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-neutral-200">
+          <tr className="border-b border-outline-variant bg-surface-container">
             {columns.map((column) => (
               <th
                 key={column.key}
-                className="px-0 pb-3 text-left text-sm font-medium text-neutral-500"
+                className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-outline"
                 style={{ width: column.width }}
               >
                 {column.header}
@@ -36,12 +36,12 @@ export default function Table<T extends Record<string, any>>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-100">
+        <tbody className="divide-y divide-outline-variant bg-white">
           {data.length === 0 ? (
             <tr>
               <td
                 colSpan={columns.length}
-                className="py-12 text-center text-sm text-neutral-400"
+                className="py-12 text-center text-sm text-outline"
               >
                 {emptyMessage}
               </td>
@@ -52,11 +52,11 @@ export default function Table<T extends Record<string, any>>({
                 key={index}
                 onClick={() => onRowClick?.(row)}
                 className={`${
-                  onRowClick ? 'cursor-pointer hover:bg-neutral-50/50 transition-colors' : ''
+                  onRowClick ? 'cursor-pointer hover:bg-primary-container/20 active:bg-primary-container/30 transition-colors' : ''
                 }`}
               >
                 {columns.map((column) => (
-                  <td key={column.key} className="py-4 pr-4 text-sm text-neutral-900">
+                  <td key={column.key} className="px-4 py-3 text-sm text-neutral-800">
                     {column.render ? column.render(row) : row[column.key]}
                   </td>
                 ))}

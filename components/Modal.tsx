@@ -33,18 +33,18 @@ export default function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-black/20"
+        className="absolute inset-0 bg-neutral-900/32 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-white w-full max-w-lg max-h-[90vh] flex flex-col">
-        <div className="px-8 py-6 border-b border-neutral-100">
-          <h2 className="text-lg font-medium text-neutral-900">{title}</h2>
+      <div className="relative bg-white w-full max-w-lg max-h-[90vh] flex flex-col rounded-md-lg shadow-md-4 border border-outline-variant">
+        <div className="px-6 py-4 border-b border-outline-variant bg-surface-containerHigh">
+          <h2 className="text-xl font-medium text-neutral-900">{title}</h2>
         </div>
-        <div className="px-8 py-6 overflow-y-auto flex-1">
+        <div className="px-6 py-5 overflow-y-auto flex-1 bg-white">
           {children}
         </div>
         {footer && (
-          <div className="px-8 py-5 border-t border-neutral-100">
+          <div className="px-6 py-4 border-t border-outline-variant bg-surface-containerHigh flex justify-end gap-2">
             {footer}
           </div>
         )}

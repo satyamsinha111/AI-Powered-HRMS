@@ -26,12 +26,13 @@ export default function HiringPage() {
   };
 
   return (
-    <div className="p-12 max-w-[1400px] mx-auto">
-      <div className="mb-12">
+    <div className="p-8 max-w-[1400px] mx-auto">
+      <div className="mb-8">
         <h1 className="text-2xl font-medium text-neutral-900">Hiring</h1>
-        <p className="text-sm text-neutral-500 mt-2">Review candidate applications</p>
+        <p className="text-sm text-outline mt-1">Review candidate applications and AI-powered resume analysis</p>
       </div>
 
+      <div className="md-card-elevated rounded-md-lg p-6">
       <Table
         columns={[
           { key: 'candidateName', header: 'Candidate Name' },
@@ -56,6 +57,7 @@ export default function HiringPage() {
         data={resumes}
         onRowClick={(resume) => setSelectedResume(resume)}
       />
+      </div>
 
       {selectedResume && (
         <ResumeReviewModal
@@ -107,10 +109,20 @@ function ResumeReviewModal({
           <p className="text-sm text-neutral-900 mt-1">{resume.phone}</p>
         </div>
 
-        <div className="pt-6 border-t border-neutral-100">
+        <div className="pt-6 border-t border-outline-variant">
+          <div className="rounded-md-sm bg-primary-container/30 border border-primary-container p-3 mb-6">
+            <p className="text-xs font-medium text-primary-onContainer mb-1">AI Summary</p>
+            <p className="text-sm text-neutral-800">
+              {resume.recommendation === 'strong_hire' || resume.recommendation === 'hire'
+                ? `Strong fit for ${resume.role}. Key strengths align with role requirements. Recommend interview.`
+                : resume.recommendation === 'maybe'
+                ? `Relevant experience but some gaps. Consider for interview if pipeline is thin.`
+                : `Profile does not strongly match current role. Consider for other openings or reject.`}
+            </p>
+          </div>
           <div className="flex items-center justify-between mb-6">
             <h4 className="text-sm font-medium">AI Analysis</h4>
-            <div className="text-2xl font-light text-neutral-900">{resume.aiScore}<span className="text-sm text-neutral-400">/10</span></div>
+            <div className="text-2xl font-light text-neutral-900">{resume.aiScore}<span className="text-sm text-outline">/10</span></div>
           </div>
 
           <div className="mb-6">
